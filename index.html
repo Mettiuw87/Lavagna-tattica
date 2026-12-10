@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><title>Lavagna Tattica</title><style>
+*{box-sizing:border-box}body{margin:0;height:100vh;display:flex;flex-direction:column;background:#15171a;color:#eee;font:13px -apple-system,sans-serif;overflow:hidden}
+.bar{display:flex;gap:6px;align-items:center;padding:8px;flex-wrap:wrap;background:#1e2126}
+button,label.btn{background:#2c3037;color:#eee;border:0;border-radius:6px;padding:7px 11px;cursor:pointer;font:inherit}
+button.on{background:#e0a100;color:#111}input[type=number]{width:55px;background:#111;color:#eee;border:1px solid #444;border-radius:4px;padding:4px}
+#stage{flex:1;position:relative;min-height:0;display:flex;align-items:center;justify-content:center}
+canvas{max-width:100%;max-height:100%;cursor:crosshair}
+#seek{flex:1;min-width:200px}#msg{padding:4px 10px;color:#aaa;min-height:24px}
+#txt{position:absolute;display:none;font-size:16px;padding:4px}
+.sep{width:1px;height:22px;background:#444}
+</style></head><body>
+<div class="bar">
+ <label class="btn">Apri video<input id="file" type="file" accept="video/*" hidden></label><span class="sep"></span>
+ <button data-t="sel" class="on">Seleziona (V)</button><button data-t="circle">Cerchio (C)</button><button data-t="line">Linea uomini (L)</button>
+ <button data-t="arrow">Freccia (F)</button><button data-t="zone">Zona (Z)</button><button data-t="text">Testo (T)</button>
+ <input id="color" type="color" value="#ffd400" title="Colore">
+ <span class="sep"></span>Dimensione <input id="size" type="range" min="0.4" max="3" step="0.1" value="1" style="width:90px"> <span class="sep"></span>Fermo <input id="hold" type="number" value="4" min="1" step="0.5"> s · Segue per <input id="dur" type="number" value="4" min="0.5" step="0.5"> s
+ <button id="follow">Segui l'uomo</button><button id="del">Elimina</button><button id="undo">Annulla</button>
+</div>
+<div id="stage"><canvas id="cv" width="1280" height="720"></canvas><input id="txt" placeholder="Scrivi e premi Invio"></div>
+<div class="bar">
+ <button id="play">▶︎</button><button id="back">‹ fotogramma</button><button id="fwd">fotogramma ›</button>
+ <input id="seek" type="range" min="0" max="1" step="0.001" value="0"><span id="time">0.0</span>
+ <span class="sep"></span><button id="in">Inizio clip</button><button id="out">Fine clip</button><span id="range">tutto</span>
+ <button id="exp">Esporta video</button><button id="png">Salva immagine</button>
+</div>
+<div id="msg">Apri un video (MP4 H.264, MOV o WebM).</div>
+<video id="v" playsinline hidden></video>
+<script src="app.js"></script></body></html>
